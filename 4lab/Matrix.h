@@ -6,6 +6,11 @@ class Matrix{
         int** data_;
         int rows_;
         int cols_;
+
+        void allocate(int rows, int cols);     
+        void copyFrom(const Matrix& other);    
+        void freeMemory();
+        
     public:
         Matrix();
         explicit Matrix(int size);

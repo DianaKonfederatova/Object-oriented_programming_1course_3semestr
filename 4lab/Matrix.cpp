@@ -6,47 +6,40 @@ Matrix::Matrix() : data_(nullptr), rows_(0), cols_(0){
 
 }
 
-Matrix::Matrix(int size) : data_(nullptr), rows_(size), cols_(size){
+Matrix::Matrix(int size) : data_(nullptr), rows_(0), cols_(0){
     if(size < 0){
         throw std::invalid_argument("Размерность матрицы не может быть отрицательной\n");
-    }else if(size == 0){
+    }
+    if(size == 0){
         return;
-    }else{
-        data_ = new int*[rows_];
-        for (int i = 0; i<rows_; i++){
-            data_[i] = new int[cols_];
-            for (int j = 0; j < cols_; j++){
-                if(i == j){
-                    data_[i][j] = 1;
-                }else{
-                    data_[i][j] = 0;
-                }
-            }
+    }
+
+    allocate(size, size);
+    for (int i = 0; i < rows_; ++i){
+        for (int j = 0; j < cols_; ++j){
+            data_[i][j] = (i == j) ? 1 : 0;
         }
     }
 }
 
-Matrix::Matrix(int rows, int cols) : data_(nullptr), rows_(rows), cols_(cols){
-    if(rows_ < 0 || cols_ < 0){
+Matrix::Matrix(int rows, int cols) : data_(nullptr), rows_(0), cols_(0){
+    if(rows < 0 || cols < 0){
         throw std::invalid_argument("Размерность матрицы не может быть отрицательной\n");
-    }else if(rows_ == 0 || cols_ == 0){
+    }
+    if(rows == 0 || cols == 0){
         return;
-    }else{
-        data_ = new int*[rows_];
-        for (int i = 0; i<rows_; i++){
-            data_[i] = new int[cols_]{};
+    }
+
+    allocate(rows, cols);
+    for (int i = 0; i < rows_; ++i){
+        for (int j = 0; j < cols_; ++j){
+            data_[i][j] = 0;
         }
     }
 }
 
 Matrix::~Matrix(){
-    if (data_ == nullptr) return;
-
-    for (int i = 0; i < rows_; ++i) {
-        delete[] data_[i];
-    }
-
-    delete[] data_;
+    freeMemory();
 }
 
 int Matrix::get(int i, int j) const{
@@ -127,50 +120,48 @@ int Matrix::getCols() const{
     return cols_;
 }
 
-Matrix::Matrix(const Matrix& other): data_(nullptr), rows_(other.rows_), cols_(other.cols_) {
-    if (rows_ == 0 || cols_ == 0) {
-        rows_ = 0;
-        cols_ = 0;
-        return;
-    }
-
-    data_ = new int*[rows_];
-    for (int i = 0; i < rows_; ++i) {
-        data_[i] = new int[cols_];
-        for (int j = 0; j < cols_; ++j) {
-            data_[i][j] = other.data_[i][j];
-        }
-    }   
+Matrix::Matrix(const Matrix& other): data_(nullptr), rows_(0), cols_(0) {
+    copyFrom(other);
 }
 
 Matrix& Matrix::operator=(const Matrix& other) {
-    if (this == &other) {
-        return *this; 
-    }
+    if (this == &other) return *this;
+    freeMemory();
+    copyFrom(other);
+    return *this;
+}
 
-    for(int i = 0; i < rows_; i++){
+void Matrix::freeMemory() {
+    if (data_ == nullptr) return;      
+
+    for (int i = 0; i < rows_; ++i) {
         delete[] data_[i];
     }
-
     delete[] data_;
-    data_ = nullptr;
+    data_ = nullptr;                  
 
-    rows_ = other.rows_;
-    cols_ = other.cols_;
+    rows_ = 0;
+    cols_ = 0;
+}
 
-    if (rows_ == 0 || cols_ == 0) {
-        rows_ = 0;
-        cols_ = 0;
-        return *this;
+void Matrix::allocate(int rows, int cols) {
+    data_ = new int*[rows];
+    for (int i = 0; i < rows; ++i) {
+        data_[i] = new int[cols];
+    }
+    rows_ = rows;
+    cols_ = cols;
+}
+
+void Matrix::copyFrom(const Matrix& other) {
+    if (other.rows_ == 0 || other.cols_ == 0 || other.data_ == nullptr) {
+        return;
     }
 
-    data_ = new int*[rows_];
+    allocate(other.rows_, other.cols_);
     for (int i = 0; i < rows_; ++i) {
-        data_[i] = new int[cols_];
         for (int j = 0; j < cols_; ++j) {
             data_[i][j] = other.data_[i][j];
         }
     }
-
-    return *this;
 }

@@ -26,8 +26,8 @@ int main(){
 
     Matrix d, e;
     d = e = a;
-    std::cout << "\nMatrix d:\n"; d.
-    print();
+    std::cout << "\nMatrix d:\n"; 
+    d.print();
 
     std::cout << "Matrix e:\n";
     e.print();
