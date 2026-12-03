@@ -19,4 +19,5 @@ class Matrix{
         int sum() const;
         int getRows() const;
         int getCols() const;
+        Matrix transpose() const;
 };

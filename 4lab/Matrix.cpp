@@ -120,6 +120,19 @@ int Matrix::getCols() const{
     return cols_;
 }
 
+void Matrix::copyFrom(const Matrix& other) {
+    if (other.rows_ == 0 || other.cols_ == 0 || other.data_ == nullptr) {
+        return;
+    }
+
+    allocate(other.rows_, other.cols_);
+    for (int i = 0; i < rows_; ++i) {
+        for (int j = 0; j < cols_; ++j) {
+            data_[i][j] = other.data_[i][j];
+        }
+    }
+}
+
 Matrix::Matrix(const Matrix& other): data_(nullptr), rows_(0), cols_(0) {
     copyFrom(other);
 }
@@ -153,15 +166,3 @@ void Matrix::allocate(int rows, int cols) {
     cols_ = cols;
 }
 
-void Matrix::copyFrom(const Matrix& other) {
-    if (other.rows_ == 0 || other.cols_ == 0 || other.data_ == nullptr) {
-        return;
-    }
-
-    allocate(other.rows_, other.cols_);
-    for (int i = 0; i < rows_; ++i) {
-        for (int j = 0; j < cols_; ++j) {
-            data_[i][j] = other.data_[i][j];
-        }
-    }
-}

@@ -148,8 +148,8 @@ void spiral_top_left(int** arr, int* D, int n) {
 void spiral_center(int** arr, int* D, int n) {
     int index = 0;
     
-    int row = n / 2;
-    int col = n / 2;
+    int row = (n-1) / 2;
+    int col = (n-1) / 2;
     
     int dr[] = {0, 1, 0, -1};
     int dc[] = {1, 0, -1, 0};
@@ -181,7 +181,7 @@ void spiral_center(int** arr, int* D, int n) {
 
 int main(){
     srand(time(NULL));
-    int N = 5;
+    int N = 4;
     int** arr = genRandMassive(N);
     print(arr, N);
 

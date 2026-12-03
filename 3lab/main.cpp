@@ -38,10 +38,18 @@ int main(){
     } catch (const std::invalid_argument& e) {
         std::cout << "Caught: " << e.what() << "\n";
     }
-    
+
     try {
         m3.get(100, 100); 
     } catch (const std::out_of_range& e) {
         std::cout << "Caught: " << e.what() << "\n";
     }
+
+    std::cout << "Транспонированная матрица m3 (4x3):\n";
+    Matrix m3_t = m3.transpose();
+    m3_t.print();
+
+    std::cout << "Копия матрицы m3 (mm):\n";
+    Matrix mm = m3;
+    mm.print();
 }
