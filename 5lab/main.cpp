@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Course.h"
 #include "Professor.h"
+#include "Student.h"
 
 int main() {
     Professor prof("Кулибяков");
@@ -16,5 +17,15 @@ int main() {
         std::cout << "- " << t << "\n";
     }
     std::cout << "Профессор: " << c.getProfessor()->getName() << "\n";
+    
+    Student s("Лев");
+    s.enroll(&c);
+    s.enroll(&c);   
+
+    std::cout << "\nСтудент: " << s.getName() << "\n";
+    std::cout << "Курсы (" << s.getCourses().size() << "):\n";
+    for (Course* course : s.getCourses()) {
+        std::cout << "- " << course->getName() << "\n";
+    }
     return 0;
 }
